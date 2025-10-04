@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Для Мэдэлины ❤️</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      text-align: center;
+      color: #333;
+      padding: 50px;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #ff3b6e;
+      font-size: 2.2em;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .letter {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      max-width: 650px;
+      margin: 20px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 1.3em;
+      color: #ff3b6e;
+      font-weight: bold;
+      z-index: 2;
+      position: relative;
+      animation: fadeIn 2s ease 5s forwards;
+      opacity: 0;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff3b6e;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #typedText {
+      display: inline-block;
+      text-align: left;
+      white-space: pre-line;
+      font-size: 1.2em;
+      line-height: 1.6;
+      border-right: 2px solid #ff3b6e;
+      animation: blink 0.7s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Заставка */
+    #cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      text-align: center;
+      color: #ff3b6e;
+      font-size: 1.8em;
+    }
+
+    #cover button {
+      margin-top: 20px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 15px;
+      background: #ff3b6e;
+      color: white;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #cover button:hover {
+      background: #ff6f91;
+    }
+
+    /* Кнопка музыки */
+    #musicBtn {
+      background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+      border:none; padding:12px 25px; border-radius:25px;
+      font-size:18px; color:white; cursor:pointer;
+      margin-top:20px; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      transition:0.2s;
+    }
+    #musicBtn:hover {
+      transform: scale(1.1); box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Заставка -->
+  <div id="cover">
+    <div>Для моей любимой Мэдэлины ❤️</div>
+    <button onclick="startLetter()">Открыть 💌</button>
+  </div>
+
+  <h1>Письмо для моей Мэдэлины 💌</h1>
+
+  <div class="letter">
+    <h2 style="color:#ff3b6e;">Любимая Мэдэлина ❤️</h2>
+    <div id="typedText"></div>
+
+    <!-- Кнопка управления музыкой -->
+    <button id="musicBtn">🎶 Включить музыку</button>
+  </div>
+
+  <div class="footer" id="footer">
+    С любовью, твой Мариус 💞<br>
+    Один месяц вместе — и это только начало нашей истории 💫
+  </div>
+
+  <!-- Музыка -->
+  <audio id="bgm" src="music.mp3" loop></audio>
+
+  <!-- Скрипт для печати -->
+  <script>
+    const text = `Сегодня я хочу сказать тебе то, что чувствую всем сердцем.
+Вот уже месяц, как мы вместе — и этот месяц стал для меня самым тёплым и счастливым временем в жизни.
+Я сделал это письмо как маленький подарок — просто чтобы ты знала, как сильно я тебя ценю. 💖
+
+Каждый день с тобой — особенный.
+Я так жду нашей следующей встречи, хочу тебя крепко обнять,
+почувствовать твою улыбку и услышать твой голос. 💕
+
+Твоё имя — Мэдэлина — такое красивое, что я запомню его навсегда.
+Оно звучит нежно, как песня, и каждый раз, когда я его произношу, сердце бьётся чуть быстрее. 🎶
+
+Ты — моё вдохновение, моя радость, мой покой.
+Когда я думаю о тебе, всё вокруг наполняется светом. ✨
+Я никогда не перестану благодарить судьбу за то, что ты появилась в моей жизни. ❤️
+
+Спасибо тебе за всё, что ты есть.
+И знай — я, Мариус, всегда рядом, даже если мы далеко.
+Ты — моё чудо, и я не перестану это повторять. 💞`;
+
+    let i = 0;
+    const speed = 40;
+    const typedText = document.getElementById("typedText");
+    const footer = document.getElementById("footer");
+
+    function typeWriter() {
+      if (i < text.length) {
+        typedText.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        typedText.style.borderRight = "none";
+        footer.style.opacity = 1;
+      }
+    }
+
+    function startLetter() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("bgm").play();
+      typeWriter();
+      setInterval(createHeart, 500);
+    }
+
+    // Кнопка управления музыкой
+    const musicBtn = document.getElementById("musicBtn");
+    const bgm = document.getElementById("bgm");
+
+    musicBtn.addEventListener("click", () => {
+      if (bgm.paused) {
+        bgm.play();
+        musicBtn.textContent = "🔊 Музыка играет";
+      } else {
+        bgm.pause();
+        musicBtn.textContent = "🎶 Включить музыку";
+      }
+    });
+  </script>
+
+  <!-- Сердечки -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      const colors = ["#ff3b6e", "#ff7eb3", "#ffb6c1", "#ffffff"];
+      heart.innerHTML = "❤️";
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
